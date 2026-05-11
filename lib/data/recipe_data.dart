@@ -12,7 +12,7 @@ const List<Recipe> recipeData = [
     cookTime: '3 jam',
     difficulty: 'Menengah',
     imageUrl:
-        'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80',
+        'assets/images/rendang.jpg',
     youtubeUrl: 'https://www.youtube.com/results?search_query=resep+rendang+daging',
     ingredients: [
       '500 gr daging sapi',
@@ -40,7 +40,7 @@ const List<Recipe> recipeData = [
     description: 'Soto berkuah kuning dengan ayam suwir dan pelengkap segar.',
     cookTime: '55 menit',
     difficulty: 'Mudah',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/8e/Soto_Ayam_Kudus.jpg',
+    imageUrl: 'assets/images/soto.jpg',
     youtubeUrl: 'https://www.youtube.com/results?search_query=resep+soto+ayam+kudus',
     ingredients: [
       '1/2 ekor ayam',
@@ -68,7 +68,7 @@ const List<Recipe> recipeData = [
     cookTime: '20 menit',
     difficulty: 'Mudah',
     imageUrl:
-        'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80',
+        'assets/images/nasgor.png',
     youtubeUrl:
         'https://www.youtube.com/results?search_query=resep+nasi+goreng+kampung',
     ingredients: [

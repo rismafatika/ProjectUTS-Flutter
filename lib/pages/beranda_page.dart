@@ -5,34 +5,86 @@ import '../models/recipe.dart';
 import '../widgets/recipe_card.dart';
 import 'recipe_search_delegate.dart';
 
-class BerandaPage extends StatelessWidget {
+class BerandaPage extends StatefulWidget {
   const BerandaPage({super.key});
 
   @override
+  State<BerandaPage> createState() =>
+      _BerandaPageState();
+}
+
+class _BerandaPageState
+    extends State<BerandaPage> {
+
+  String selectedCategory = 'Populer';
+
+  List<Recipe> get filteredRecipes {
+
+    // CEPAT
+    if (selectedCategory == 'Cepat') {
+      return recipeData.where((recipe) {
+        return recipe.cookTime
+            .contains('20');
+      }).toList();
+    }
+
+    // TRADISIONAL
+    if (selectedCategory ==
+        'Tradisional') {
+      return recipeData.where((recipe) {
+        return recipe.region !=
+            'Indonesia';
+      }).toList();
+    }
+
+    // POPULER
+    return recipeData;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final featured = recipeData[1];
+
+    final featured =
+        filteredRecipes.first;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Beranda'),
+
         actions: [
           IconButton(
             tooltip: 'Simpanan Menu',
+
             onPressed: () =>
-                Navigator.pushNamed(context, '/simpanan-menu'),
-            icon: const Icon(Icons.bookmark_outline),
+                Navigator.pushNamed(
+              context,
+              '/simpanan-menu',
+            ),
+
+            icon: const Icon(
+              Icons.bookmark_outline,
+            ),
           ),
+
           IconButton(
             tooltip: 'Profil',
+
             onPressed: () =>
-                Navigator.pushNamed(context, '/profil'),
-            icon: const Icon(Icons.person_outline),
+                Navigator.pushNamed(
+              context,
+              '/profil',
+            ),
+
+            icon: const Icon(
+              Icons.person_outline,
+            ),
           ),
         ],
       ),
 
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
+        padding:
+            const EdgeInsets.fromLTRB(
           18,
           6,
           18,
@@ -45,27 +97,31 @@ class BerandaPage extends StatelessWidget {
 
             style: TextStyle(
               fontSize: 28,
-              fontWeight: FontWeight.w900,
-              color: Color(0xFF241D18),
+              fontWeight:
+                  FontWeight.w900,
+              color:
+                  Color(0xFF241D18),
               height: 1.1,
             ),
           ),
 
           const SizedBox(height: 12),
 
-          // SEARCH BAR FIX
+          // SEARCH
           TextField(
             readOnly: true,
 
             onTap: () {
               showSearch(
                 context: context,
-                delegate: RecipeSearchDelegate(),
+                delegate:
+                    RecipeSearchDelegate(),
               );
             },
 
             decoration: InputDecoration(
-              hintText: 'Cari resep favorit',
+              hintText:
+                  'Cari resep favorit',
 
               prefixIcon:
                   const Icon(Icons.search),
@@ -73,46 +129,75 @@ class BerandaPage extends StatelessWidget {
               suffixIcon: IconButton(
                 tooltip: 'Filter',
 
-                onPressed: () =>
-                    Navigator.pushNamed(
-                  context,
-                  '/simpanan-menu',
-                ),
+                onPressed: () {},
 
-                icon: const Icon(Icons.tune),
+                icon:
+                    const Icon(Icons.tune),
               ),
             ),
           ),
 
           const SizedBox(height: 18),
 
+          // CATEGORY
           Row(
             children: [
               CategoryPill(
                 label: 'Populer',
-                selected: true,
-                recipe: featured,
+
+                selected:
+                    selectedCategory ==
+                        'Populer',
+
+                onTap: () {
+                  setState(() {
+                    selectedCategory =
+                        'Populer';
+                  });
+                },
               ),
 
               const SizedBox(width: 8),
 
               CategoryPill(
                 label: 'Cepat',
-                recipe: recipeData[2],
+
+                selected:
+                    selectedCategory ==
+                        'Cepat',
+
+                onTap: () {
+                  setState(() {
+                    selectedCategory =
+                        'Cepat';
+                  });
+                },
               ),
 
               const SizedBox(width: 8),
 
               CategoryPill(
                 label: 'Tradisional',
-                recipe: recipeData.first,
+
+                selected:
+                    selectedCategory ==
+                        'Tradisional',
+
+                onTap: () {
+                  setState(() {
+                    selectedCategory =
+                        'Tradisional';
+                  });
+                },
               ),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          FeaturedRecipeCard(recipe: featured),
+          FeaturedRecipeCard(
+            recipe: featured,
+          ),
 
           const SizedBox(height: 22),
 
@@ -147,7 +232,9 @@ class BerandaPage extends StatelessWidget {
 
           const SizedBox(height: 8),
 
-          for (final recipe in recipeData)
+          // LIST RESEP
+          for (final recipe
+              in filteredRecipes)
             RecipeCard(recipe: recipe),
         ],
       ),
@@ -155,16 +242,17 @@ class BerandaPage extends StatelessWidget {
   }
 }
 
-class CategoryPill extends StatelessWidget {
+class CategoryPill
+    extends StatelessWidget {
   const CategoryPill({
     super.key,
     required this.label,
-    required this.recipe,
+    required this.onTap,
     this.selected = false,
   });
 
   final String label;
-  final Recipe recipe;
+  final VoidCallback onTap;
   final bool selected;
 
   @override
@@ -173,12 +261,7 @@ class CategoryPill extends StatelessWidget {
       borderRadius:
           BorderRadius.circular(999),
 
-      onTap: () =>
-          Navigator.pushNamed(
-        context,
-        '/lihat-resep',
-        arguments: recipe,
-      ),
+      onTap: onTap,
 
       child: Container(
         padding:
@@ -204,7 +287,8 @@ class CategoryPill extends StatelessWidget {
                 ? Colors.white
                 : const Color(0xFF6F6258),
 
-            fontWeight: FontWeight.w800,
+            fontWeight:
+                FontWeight.w800,
           ),
         ),
       ),
@@ -240,14 +324,15 @@ class FeaturedRecipeCard
 
         child: Stack(
           children: [
-            Image.network(
+            Image.asset(
               recipe.imageUrl,
               height: 230,
               width: double.infinity,
               fit: BoxFit.cover,
 
               errorBuilder:
-                  (context, error, stackTrace) {
+                  (context, error,
+                      stackTrace) {
                 return Container(
                   height: 230,
                   color:
@@ -268,14 +353,18 @@ class FeaturedRecipeCard
 
               decoration:
                   const BoxDecoration(
-                gradient: LinearGradient(
+                gradient:
+                    LinearGradient(
                   colors: [
                     Color(0x0D000000),
                     Color(0xD9000000),
                   ],
 
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
+                  begin:
+                      Alignment.topCenter,
+
+                  end: Alignment
+                      .bottomCenter,
                 ),
               ),
             ),
@@ -287,92 +376,113 @@ class FeaturedRecipeCard
 
               child: Column(
                 crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                    CrossAxisAlignment
+                        .start,
 
                 children: [
                   Container(
                     padding:
-                        const EdgeInsets.symmetric(
+                        const EdgeInsets
+                            .symmetric(
                       horizontal: 10,
                       vertical: 6,
                     ),
 
                     decoration:
                         BoxDecoration(
-                      color:
-                          Colors.white.withValues(
+                      color: Colors.white
+                          .withValues(
                         alpha: 0.92,
                       ),
 
                       borderRadius:
-                          BorderRadius.circular(
-                              999),
+                          BorderRadius
+                              .circular(
+                                  999),
                     ),
 
                     child: const Text(
                       'Rekomendasi hari ini',
 
                       style: TextStyle(
-                        color:
-                            Color(0xFFD86D22),
+                        color: Color(
+                            0xFFD86D22),
 
                         fontWeight:
-                            FontWeight.w900,
+                            FontWeight
+                                .w900,
 
                         fontSize: 12,
                       ),
                     ),
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(
+                      height: 10),
 
                   Text(
                     recipe.name,
 
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style:
+                        const TextStyle(
+                      color:
+                          Colors.white,
+
                       fontSize: 26,
+
                       fontWeight:
-                          FontWeight.w900,
+                          FontWeight
+                              .w900,
                     ),
                   ),
 
-                  const SizedBox(height: 8),
+                  const SizedBox(
+                      height: 8),
 
                   Row(
                     children: [
                       const Icon(
                         Icons.schedule,
-                        color: Colors.white,
+                        color:
+                            Colors.white,
                         size: 17,
                       ),
 
-                      const SizedBox(width: 5),
+                      const SizedBox(
+                          width: 5),
 
                       Text(
                         recipe.cookTime,
 
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style:
+                            const TextStyle(
+                          color:
+                              Colors.white,
                         ),
                       ),
 
-                      const SizedBox(width: 14),
+                      const SizedBox(
+                          width: 14),
 
                       const Icon(
                         Icons
                             .local_fire_department,
-                        color: Colors.white,
+                        color:
+                            Colors.white,
                         size: 17,
                       ),
 
-                      const SizedBox(width: 5),
+                      const SizedBox(
+                          width: 5),
 
                       Text(
-                        recipe.difficulty,
+                        recipe
+                            .difficulty,
 
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style:
+                            const TextStyle(
+                          color:
+                              Colors.white,
                         ),
                       ),
                     ],

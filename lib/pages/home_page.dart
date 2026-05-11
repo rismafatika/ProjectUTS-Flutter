@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import '../data/recipe_data.dart';
-import '../models/recipe.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -12,7 +10,7 @@ class HomePage extends StatelessWidget {
       body: Stack(
         children: [
           // BACKGROUND
-          Image.network(
+          Image.asset(
             recipeData.first.imageUrl,
             height: double.infinity,
             width: double.infinity,
@@ -243,7 +241,7 @@ class RecipeSearchDelegate
   @override
   Widget buildResults(
       BuildContext context) {
-    // BELUM NGETIK
+
     if (query.isEmpty) {
       return const Center(
         child: Text(
@@ -266,7 +264,6 @@ class RecipeSearchDelegate
       },
     ).toList();
 
-    // TIDAK ADA HASIL
     if (results.isEmpty) {
       return const Center(
         child: Text(
@@ -283,7 +280,7 @@ class RecipeSearchDelegate
         final recipe = results[index];
 
         return ListTile(
-          leading: Image.network(
+          leading: Image.asset(
             recipe.imageUrl,
             width: 60,
             fit: BoxFit.cover,
@@ -301,7 +298,7 @@ class RecipeSearchDelegate
   @override
   Widget buildSuggestions(
       BuildContext context) {
-    // BELUM NGETIK
+
     if (query.isEmpty) {
       return const Center(
         child: Text(
@@ -324,7 +321,6 @@ class RecipeSearchDelegate
       },
     ).toList();
 
-    // TIDAK ADA HASIL
     if (suggestions.isEmpty) {
       return const Center(
         child: Text(
@@ -341,7 +337,7 @@ class RecipeSearchDelegate
         final recipe = suggestions[index];
 
         return ListTile(
-          leading: Image.network(
+          leading: Image.asset(
             recipe.imageUrl,
             width: 60,
             fit: BoxFit.cover,
